@@ -26,7 +26,6 @@ body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark);
 
 .shell{display:grid;grid-template-columns:256px 1fr;min-height:100vh;position:relative;z-index:1}
 
-/* SIDEBAR */
 aside{display:flex;flex-direction:column;padding:32px 20px;background:rgba(255,255,255,0.42);backdrop-filter:var(--blur);border-right:1px solid rgba(255,255,255,0.65);gap:6px}
 .logo{font-family:'Playfair Display',serif;font-size:1.55rem;color:var(--dark);margin-bottom:28px;display:flex;align-items:center;gap:10px}
 .logo-icon{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--rose),var(--lavender));display:grid;place-items:center;font-size:18px;flex-shrink:0}
@@ -45,35 +44,30 @@ aside{display:flex;flex-direction:column;padding:32px 20px;background:rgba(255,2
 .api-dot.ok{background:#4caf81}
 .api-dot.err{background:#e57373}
 
-/* MAIN */
 main{display:flex;flex-direction:column;overflow:hidden}
 .topbar{display:flex;align-items:center;justify-content:space-between;padding:28px 36px 0}
 .greeting{font-family:'Playfair Display',serif;font-size:1.75rem;color:var(--dark)}
 .greeting em{font-style:italic;color:var(--muted)}
-.main-tabs{display:flex;gap:8px;padding:18px 36px 0}
-.tab{padding:8px 20px;border-radius:99px;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:0.84rem;font-weight:500;background:rgba(255,255,255,.55);color:var(--muted);transition:all .2s;backdrop-filter:blur(10px)}
+.main-tabs{display:flex;gap:6px;padding:18px 36px 0;flex-wrap:wrap}
+.tab{padding:8px 16px;border-radius:99px;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:0.82rem;font-weight:500;background:rgba(255,255,255,.55);color:var(--muted);transition:all .2s;backdrop-filter:blur(10px)}
 .tab:hover{background:rgba(255,255,255,.8);color:var(--dark)}
 .tab.active{background:rgba(255,255,255,.95);color:var(--dark);box-shadow:var(--shadow)}
 .content{padding:20px 36px 36px;flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:20px}
 .content::-webkit-scrollbar{width:6px}
 .content::-webkit-scrollbar-thumb{background:rgba(155,142,166,.22);border-radius:99px}
 
-/* PAGES */
 .page{display:none;flex-direction:column;gap:20px;animation:fadeUp .4s both}
 .page.active{display:flex}
 @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 
-/* CARDS */
 .card{background:var(--card);backdrop-filter:var(--blur);border-radius:var(--r);padding:26px;border:1px solid rgba(255,255,255,.82);box-shadow:var(--shadow)}
 .card-title{font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:4px}
 .card-sub{font-size:0.78rem;color:var(--muted);margin-bottom:18px}
 
-/* INPUTS */
 .text-input{width:100%;border:1.5px solid rgba(180,160,200,.25);border-radius:16px;padding:16px;resize:none;font-family:'DM Sans',sans-serif;font-size:0.92rem;color:var(--dark);outline:none;line-height:1.65;height:110px;background:rgba(255,255,255,.55);transition:all .2s}
 .text-input:focus{border-color:rgba(180,160,200,.55);background:rgba(255,255,255,.9)}
 .text-input::placeholder{color:var(--muted)}
 
-/* BUTTONS */
 .btn{padding:11px 24px;border-radius:99px;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:500;transition:all .2s;display:inline-flex;align-items:center;gap:8px}
 .btn-primary{background:linear-gradient(135deg,var(--rose),var(--lavender));color:var(--dark);box-shadow:0 4px 18px rgba(180,150,200,.3)}
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(180,150,200,.4)}
@@ -81,11 +75,9 @@ main{display:flex;flex-direction:column;overflow:hidden}
 .btn-secondary{background:rgba(255,255,255,.75);color:var(--dark);box-shadow:var(--shadow)}
 .btn-secondary:hover{background:white}
 
-/* GRID */
 .row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
 
-/* RESULT CARD */
 .result-card{background:linear-gradient(135deg,rgba(221,212,240,.55),rgba(200,223,245,.45));backdrop-filter:var(--blur);border-radius:var(--r);padding:26px;border:1px solid rgba(255,255,255,.8);box-shadow:var(--shadow);display:none;animation:fadeUp .45s both}
 .result-card.show{display:block}
 .mood-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 18px;border-radius:99px;background:rgba(255,255,255,.8);font-weight:500;font-size:0.9rem;box-shadow:var(--shadow);margin-bottom:20px}
@@ -95,7 +87,6 @@ main{display:flex;flex-direction:column;overflow:hidden}
 .result-item-val{font-family:'Playfair Display',serif;font-size:0.95rem;color:var(--dark);line-height:1.3}
 .result-item-icon{font-size:1.6rem;margin-bottom:6px}
 
-/* AUDIO PLAYER */
 .audio-player{background:rgba(255,255,255,.7);border-radius:18px;padding:16px 20px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow)}
 .play-circle{width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;background:linear-gradient(135deg,var(--rose),var(--lavender));display:grid;place-items:center;font-size:1rem;box-shadow:0 4px 16px rgba(180,150,200,.35);transition:transform .15s;flex-shrink:0}
 .play-circle:hover{transform:scale(1.1)}
@@ -105,7 +96,6 @@ main{display:flex;flex-direction:column;overflow:hidden}
 .progress-audio{width:100%;height:5px;border-radius:99px;background:rgba(200,180,220,.25);cursor:pointer;margin-top:8px;appearance:none;outline:none}
 .progress-audio::-webkit-slider-thumb{appearance:none;width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,var(--rose),var(--lavender));cursor:pointer}
 
-/* VOICE RECORDER */
 .recorder-area{display:flex;flex-direction:column;align-items:center;gap:16px;padding:8px 0}
 .mic-btn{width:78px;height:78px;border-radius:50%;border:none;cursor:pointer;background:linear-gradient(135deg,var(--rose),var(--lavender));display:grid;place-items:center;font-size:2rem;box-shadow:0 8px 28px rgba(180,150,200,.4);transition:all .2s}
 .mic-btn:hover{transform:scale(1.06)}
@@ -114,11 +104,9 @@ main{display:flex;flex-direction:column;overflow:hidden}
 .rec-status{font-size:0.82rem;color:var(--muted);text-align:center}
 .rec-timer{font-family:'Playfair Display',serif;font-size:2rem;color:var(--dark);min-width:80px;text-align:center}
 
-/* STORY */
 .story-text{font-family:'Playfair Display',serif;font-style:italic;font-size:1rem;line-height:1.75;color:var(--dark);border-left:3px solid var(--rose);padding-left:18px;display:none}
 .story-text.show{display:block}
 
-/* CHAKRA */
 .chakra-map{display:flex;flex-direction:column;align-items:center;gap:10px;padding:8px 0}
 .chakra-node{display:flex;align-items:center;gap:14px;padding:10px 18px;border-radius:99px;width:100%;background:rgba(255,255,255,.5);border:2px solid transparent;transition:all .2s;cursor:pointer}
 .chakra-node:hover,.chakra-node.active{background:rgba(255,255,255,.9);border-color:rgba(200,180,220,.6);box-shadow:var(--shadow)}
@@ -126,7 +114,6 @@ main{display:flex;flex-direction:column;overflow:hidden}
 .chakra-name{font-size:0.83rem;font-weight:500;flex:1}
 .chakra-raga{font-size:0.7rem;color:var(--muted)}
 
-/* STATUS */
 .spinner{width:20px;height:20px;border-radius:50%;border:2.5px solid rgba(180,150,200,.3);border-top-color:var(--muted);animation:spin .7s linear infinite;display:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 .spinner.show{display:inline-block}
@@ -135,9 +122,64 @@ main{display:flex;flex-direction:column;overflow:hidden}
 .status-msg.error{background:rgba(244,180,180,.35);color:#8b3a3a}
 .status-msg.success{background:rgba(197,232,217,.5);color:#2d6a4f}
 
-/* HISTORY */
 .history-item{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.85);cursor:pointer;transition:all .2s}
 .history-item:hover{background:rgba(255,255,255,.9);transform:translateX(3px)}
+
+/* ══════════════════════════════════════
+   MANDALA BREATHING — NEW STYLES
+══════════════════════════════════════ */
+
+/* Technique selector pills */
+.breath-techniques{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.breath-pill{padding:9px 20px;border-radius:99px;border:2px solid transparent;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:0.82rem;font-weight:500;background:rgba(255,255,255,.7);color:var(--dark);transition:all .22s;box-shadow:var(--shadow)}
+.breath-pill:hover{background:rgba(255,255,255,.95);transform:translateY(-1px)}
+.breath-pill.active{border-color:currentColor;background:rgba(255,255,255,.95)}
+.breath-pill[data-tech="box"]{color:#7c6fa0}
+.breath-pill[data-tech="478"]{color:#5b8a72}
+.breath-pill[data-tech="coherent"]{color:#7a8db5}
+.breath-pill[data-tech="triangle"]{color:#b57a7a}
+.breath-pill[data-tech="bhramari"]{color:#9c7ab5}
+
+/* Main mandala arena */
+.mandala-arena{display:grid;grid-template-columns:1fr 420px;gap:24px;align-items:start}
+
+/* Canvas container */
+.mandala-stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:16px}
+.mandala-canvas-wrap{position:relative;width:340px;height:340px}
+#mandalaCanvas{border-radius:50%;display:block}
+.mandala-phase-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.mandala-phase-label{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--dark);text-align:center;text-shadow:0 1px 12px rgba(255,255,255,.9)}
+.mandala-count{font-size:3.2rem;font-weight:300;color:var(--dark);line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 2px 16px rgba(255,255,255,.9)}
+.mandala-cue{font-size:0.82rem;color:var(--muted);margin-top:4px;letter-spacing:.06em;text-transform:uppercase}
+
+/* Controls row */
+.mandala-controls{display:flex;align-items:center;gap:12px;justify-content:center}
+.breath-start-btn{padding:12px 32px;border-radius:99px;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:0.92rem;font-weight:600;background:linear-gradient(135deg,var(--lavender),var(--sky));color:var(--dark);box-shadow:0 4px 18px rgba(150,170,210,.4);transition:all .22s;letter-spacing:.03em}
+.breath-start-btn:hover{transform:translateY(-2px);box-shadow:0 6px 26px rgba(150,170,210,.5)}
+.breath-start-btn.running{background:linear-gradient(135deg,#f4c5c5,#f9dfc1)}
+.cycle-counter{font-size:0.8rem;color:var(--muted);padding:8px 16px;background:rgba(255,255,255,.6);border-radius:99px;min-width:80px;text-align:center}
+
+/* Info panel */
+.mandala-info{display:flex;flex-direction:column;gap:14px}
+.breath-info-card{background:rgba(255,255,255,.72);backdrop-filter:var(--blur);border-radius:18px;padding:20px;border:1px solid rgba(255,255,255,.9);box-shadow:var(--shadow)}
+.breath-info-title{font-family:'Playfair Display',serif;font-size:1rem;margin-bottom:6px;color:var(--dark)}
+.breath-info-desc{font-size:0.8rem;color:var(--muted);line-height:1.6;margin-bottom:14px}
+.breath-phases-list{display:flex;flex-direction:column;gap:6px}
+.breath-phase-row{display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:10px;background:rgba(255,255,255,.5)}
+.phase-color-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.phase-name{font-size:0.78rem;font-weight:500;flex:1}
+.phase-dur{font-size:0.75rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.breath-benefits{font-size:0.75rem;color:var(--muted);line-height:1.55;padding:10px 14px;background:rgba(255,255,255,.4);border-radius:12px;border-left:3px solid var(--lavender)}
+
+/* Progress arc label */
+.mandala-progress-ring{position:absolute;inset:-6px;pointer-events:none}
+
+/* Responsive */
+@media(max-width:900px){
+  .mandala-arena{grid-template-columns:1fr}
+  .mandala-stage{width:100%}
+  .mandala-canvas-wrap{width:280px;height:280px;margin:0 auto}
+}
 </style>
 </head>
 <body>
@@ -154,6 +196,7 @@ main{display:flex;flex-direction:column;overflow:hidden}
   <button class="nav-item active" onclick="showPage('text-page',this)"><span class="nav-icon">✍️</span> Text Analysis</button>
   <button class="nav-item" onclick="showPage('voice-page',this)"><span class="nav-icon">🎙️</span> Voice Mood</button>
   <button class="nav-item" onclick="showPage('story-page',this)"><span class="nav-icon">📖</span> Story Healer</button>
+  <button class="nav-item" onclick="showPage('breathe-page',this)"><span class="nav-icon">🌀</span> Breathe</button>
 
   <span class="nav-label">Explore</span>
   <button class="nav-item" onclick="showPage('chakra-page',this)"><span class="nav-icon">🔮</span> Chakra Map</button>
@@ -175,7 +218,7 @@ main{display:flex;flex-direction:column;overflow:hidden}
   <div class="topbar">
     <div>
       <div class="greeting">Your <em>healing</em> sanctuary</div>
-      <div style="font-size:0.8rem;color:var(--muted);margin-top:3px">Chakra · Raga · Story — tuned to your soul</div>
+      <div style="font-size:0.8rem;color:var(--muted);margin-top:3px">Chakra · Raga · Story · Breath — tuned to your soul</div>
     </div>
   </div>
 
@@ -183,6 +226,7 @@ main{display:flex;flex-direction:column;overflow:hidden}
     <button class="tab active" onclick="showPage('text-page',null,this)">✍️ Text</button>
     <button class="tab" onclick="showPage('voice-page',null,this)">🎙️ Voice</button>
     <button class="tab" onclick="showPage('story-page',null,this)">📖 Story</button>
+    <button class="tab" onclick="showPage('breathe-page',null,this)">🌀 Breathe</button>
     <button class="tab" onclick="showPage('chakra-page',null,this)">🔮 Chakra</button>
     <button class="tab" onclick="showPage('history-page',null,this)">🕰️ History</button>
   </div>
@@ -204,25 +248,12 @@ main{display:flex;flex-direction:column;overflow:hidden}
         </div>
         <div style="font-size:0.72rem;color:var(--muted);margin-top:10px">Tip: Ctrl+Enter to analyze</div>
       </div>
-
       <div class="result-card" id="textResult">
         <div class="mood-badge" id="moodBadge">😌 —</div>
         <div class="result-grid">
-          <div class="result-item">
-            <div class="result-item-icon" id="ri-mood-icon">🌸</div>
-            <div class="result-item-label">Detected Mood</div>
-            <div class="result-item-val" id="ri-mood-val">—</div>
-          </div>
-          <div class="result-item">
-            <div class="result-item-icon">🔮</div>
-            <div class="result-item-label">Chakra</div>
-            <div class="result-item-val" id="ri-chakra">—</div>
-          </div>
-          <div class="result-item">
-            <div class="result-item-icon">🎵</div>
-            <div class="result-item-label">Healing Raga</div>
-            <div class="result-item-val" id="ri-raga">—</div>
-          </div>
+          <div class="result-item"><div class="result-item-icon" id="ri-mood-icon">🌸</div><div class="result-item-label">Detected Mood</div><div class="result-item-val" id="ri-mood-val">—</div></div>
+          <div class="result-item"><div class="result-item-icon">🔮</div><div class="result-item-label">Chakra</div><div class="result-item-val" id="ri-chakra">—</div></div>
+          <div class="result-item"><div class="result-item-icon">🎵</div><div class="result-item-label">Healing Raga</div><div class="result-item-val" id="ri-raga">—</div></div>
         </div>
         <div class="audio-player">
           <button class="play-circle" id="playBtn" onclick="toggleAudio('audioEl','playBtn')">▶</button>
@@ -261,28 +292,13 @@ main{display:flex;flex-direction:column;overflow:hidden}
         <div class="mood-badge" id="v-moodBadge">🌸 —</div>
         <div style="font-size:0.82rem;color:var(--muted);margin-bottom:16px;padding:12px 16px;background:rgba(255,255,255,.5);border-radius:12px;font-style:italic;line-height:1.6" id="v-transcript">Transcribed text will appear here</div>
         <div class="result-grid">
-          <div class="result-item">
-            <div class="result-item-icon" id="v-ri-icon">🌸</div>
-            <div class="result-item-label">Detected Mood</div>
-            <div class="result-item-val" id="v-ri-mood">—</div>
-          </div>
-          <div class="result-item">
-            <div class="result-item-icon">🔮</div>
-            <div class="result-item-label">Chakra</div>
-            <div class="result-item-val" id="v-ri-chakra">—</div>
-          </div>
-          <div class="result-item">
-            <div class="result-item-icon">🎵</div>
-            <div class="result-item-label">Healing Raga</div>
-            <div class="result-item-val" id="v-ri-raga">—</div>
-          </div>
+          <div class="result-item"><div class="result-item-icon" id="v-ri-icon">🌸</div><div class="result-item-label">Detected Mood</div><div class="result-item-val" id="v-ri-mood">—</div></div>
+          <div class="result-item"><div class="result-item-icon">🔮</div><div class="result-item-label">Chakra</div><div class="result-item-val" id="v-ri-chakra">—</div></div>
+          <div class="result-item"><div class="result-item-icon">🎵</div><div class="result-item-label">Healing Raga</div><div class="result-item-val" id="v-ri-raga">—</div></div>
         </div>
         <div class="audio-player">
           <button class="play-circle" id="v-playBtn" onclick="toggleAudio('v-audioEl','v-playBtn')">▶</button>
-          <div class="track-info">
-            <div class="track-name" id="v-trackName">Your healing raga</div>
-            <div class="track-meta">Voice-detected soundscape</div>
-          </div>
+          <div class="track-info"><div class="track-name" id="v-trackName">Your healing raga</div><div class="track-meta">Voice-detected soundscape</div></div>
         </div>
         <audio id="v-audioEl" crossorigin="anonymous" onended="document.getElementById('v-playBtn').textContent='▶'"></audio>
       </div>
@@ -312,12 +328,67 @@ main{display:flex;flex-direction:column;overflow:hidden}
         <div style="margin-top:20px">
           <div class="audio-player">
             <button class="play-circle" id="s-playBtn" onclick="toggleAudio('s-audioEl','s-playBtn')">▶</button>
-            <div class="track-info">
-              <div class="track-name">Story Narration</div>
-              <div class="track-meta">AI voice · gTTS · auto-generated</div>
-            </div>
+            <div class="track-info"><div class="track-name">Story Narration</div><div class="track-meta">AI voice · gTTS · auto-generated</div></div>
           </div>
           <audio id="s-audioEl" crossorigin="anonymous" onended="document.getElementById('s-playBtn').textContent='▶'"></audio>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         BREATHE PAGE — MANDALA BREATHING
+    ══════════════════════════════════════ -->
+    <div class="page" id="breathe-page">
+      <div class="card">
+        <div class="card-title">Mandala Breathing</div>
+        <div class="card-sub">Choose a technique — watch the sacred mandala guide your breath</div>
+
+        <div class="breath-techniques">
+          <button class="breath-pill active" data-tech="nadi" onclick="selectTechnique('nadi',this)">🌬️ Nadi Shodhana</button>
+          <button class="breath-pill" data-tech="bhramari" onclick="selectTechnique('bhramari',this)">🐝 Bhramari</button>
+          <button class="breath-pill" data-tech="ujjayi" onclick="selectTechnique('ujjayi',this)">🌊 Ujjayi</button>
+          <button class="breath-pill" data-tech="kapalabhati" onclick="selectTechnique('kapalabhati',this)">✨ Kapalabhati</button>
+          <button class="breath-pill" data-tech="samavritti" onclick="selectTechnique('samavritti',this)">⭕ Sama Vritti</button>
+        </div>
+
+        <div class="mandala-arena">
+          <div class="mandala-stage">
+            <div class="mandala-canvas-wrap">
+              <canvas id="mandalaCanvas" width="340" height="340"></canvas>
+              <div class="mandala-phase-overlay">
+                <div class="mandala-count" id="breathCount">—</div>
+                <div class="mandala-phase-label" id="breathPhase">Ready</div>
+                <div class="mandala-cue" id="breathCue">Select a technique & begin</div>
+              </div>
+            </div>
+            <div class="mandala-controls">
+              <button class="breath-start-btn" id="breathStartBtn" onclick="toggleBreathing()">Begin Session</button>
+              <div class="cycle-counter" id="cycleCount">0 cycles</div>
+            </div>
+          </div>
+
+          <div class="mandala-info">
+            <div class="breath-info-card" id="techInfoCard">
+              <div class="breath-info-title" id="techName">Box Breathing</div>
+              <div class="breath-info-desc" id="techDesc">Used by Navy SEALs and athletes for stress control. Equal durations for each phase create a perfect square pattern, activating the parasympathetic system.</div>
+              <div class="breath-phases-list" id="techPhases"></div>
+              <div class="breath-benefits" id="techBenefits">Reduces anxiety · Lowers cortisol · Improves focus · Balances nervous system</div>
+            </div>
+
+            <div class="breath-info-card" style="padding:16px 20px">
+              <div style="font-size:0.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:10px">Session Stats</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                <div style="text-align:center;padding:10px;background:rgba(255,255,255,.5);border-radius:12px">
+                  <div style="font-family:'Playfair Display',serif;font-size:1.4rem" id="statCycles">0</div>
+                  <div style="font-size:0.65rem;color:var(--muted);margin-top:2px">Cycles</div>
+                </div>
+                <div style="text-align:center;padding:10px;background:rgba(255,255,255,.5);border-radius:12px">
+                  <div style="font-family:'Playfair Display',serif;font-size:1.4rem" id="statTime">0:00</div>
+                  <div style="font-size:0.65rem;color:var(--muted);margin-top:2px">Time</div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -349,15 +420,10 @@ main{display:flex;flex-direction:column;overflow:hidden}
         <div class="card">
           <div class="card-title">Raga Preview</div>
           <div class="card-sub">Click a chakra to load its healing soundscape</div>
-          <div id="chakraDetail" style="text-align:center;padding:18px;color:var(--muted);font-style:italic;font-size:0.88rem;line-height:1.6">
-            Select a chakra node on the left
-          </div>
+          <div id="chakraDetail" style="text-align:center;padding:18px;color:var(--muted);font-style:italic;font-size:0.88rem;line-height:1.6">Select a chakra node on the left</div>
           <div class="audio-player" id="chakraPlayer" style="display:none;margin-top:auto">
             <button class="play-circle" id="c-playBtn" onclick="toggleAudio('c-audioEl','c-playBtn')">▶</button>
-            <div class="track-info">
-              <div class="track-name" id="c-trackName">—</div>
-              <div class="track-meta" id="c-trackMeta">Healing raga</div>
-            </div>
+            <div class="track-info"><div class="track-name" id="c-trackName">—</div><div class="track-meta" id="c-trackMeta">Healing raga</div></div>
           </div>
           <audio id="c-audioEl" crossorigin="anonymous" onended="document.getElementById('c-playBtn').textContent='▶'"></audio>
         </div>
@@ -368,10 +434,7 @@ main{display:flex;flex-direction:column;overflow:hidden}
     <div class="page" id="history-page">
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
-          <div>
-            <div class="card-title">Session History</div>
-            <div class="card-sub" style="margin-bottom:0">Your past mood analyses</div>
-          </div>
+          <div><div class="card-title">Session History</div><div class="card-sub" style="margin-bottom:0">Your past mood analyses</div></div>
           <button class="btn btn-secondary" style="font-size:0.78rem;padding:7px 14px" onclick="clearHistory()">🗑 Clear</button>
         </div>
         <div style="display:flex;flex-direction:column;gap:10px" id="historyList"></div>
@@ -384,40 +447,24 @@ main{display:flex;flex-direction:column;overflow:hidden}
 
 <script>
 /* ─── CONFIG ─── */
-// Default to the deployed Render backend
 const DEFAULT_BACKEND = 'https://soulsync-a1af.onrender.com';
+const API = () => document.getElementById('baseUrl').value.trim().replace(/\/$/,'') || DEFAULT_BACKEND;
 
-const API = () => {
-  const val = document.getElementById('baseUrl').value.trim().replace(/\/$/,'');
-  return val || DEFAULT_BACKEND;
-};
-
-/* ─── BACKEND PING ─── */
 async function pingBackend(){
-  const dot = document.getElementById('apiDot');
-  const txt = document.getElementById('apiStatusTxt');
-  dot.className = 'api-dot';
-  txt.textContent = 'Checking…';
-  try {
-    const res = await fetch(API() + '/', { signal: AbortSignal.timeout(5000) });
-    if (res.ok) {
-      dot.className = 'api-dot ok';
-      txt.textContent = 'Connected ✓';
-    } else {
-      throw new Error('Non-OK');
-    }
-  } catch(e) {
-    dot.className = 'api-dot err';
-    txt.textContent = 'Cannot reach backend';
-  }
+  const dot=document.getElementById('apiDot'), txt=document.getElementById('apiStatusTxt');
+  dot.className='api-dot'; txt.textContent='Checking…';
+  try{
+    const res=await fetch(API()+'/',{signal:AbortSignal.timeout(5000)});
+    if(res.ok){dot.className='api-dot ok';txt.textContent='Connected ✓';}
+    else throw new Error();
+  }catch{dot.className='api-dot err';txt.textContent='Cannot reach backend';}
 }
-// Ping on load
 pingBackend();
 
 /* ─── UTILS ─── */
-const EMOJI = {stressed:'😰',sad:'😔',happy:'😊'};
-const COLORS = {stressed:'rgba(221,212,240,.55)',sad:'rgba(244,197,197,.55)',happy:'rgba(249,223,193,.55)'};
-const cap = s => s ? s[0].toUpperCase()+s.slice(1) : s;
+const EMOJI={stressed:'😰',sad:'😔',happy:'😊'};
+const COLORS={stressed:'rgba(221,212,240,.55)',sad:'rgba(244,197,197,.55)',happy:'rgba(249,223,193,.55)'};
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
 
 function setStatus(id,type,msg){
   const el=document.getElementById(id);
@@ -432,21 +479,22 @@ function setLoading(btn,spinner,txt,on){
 }
 
 /* ─── NAV ─── */
-const pages = ['text-page','voice-page','story-page','chakra-page','history-page'];
-function showPage(id, navBtn, tabBtn){
+const pages=['text-page','voice-page','story-page','breathe-page','chakra-page','history-page'];
+function showPage(id){
   pages.forEach(p=>document.getElementById(p).classList.remove('active'));
   document.getElementById(id).classList.add('active');
   const idx=pages.indexOf(id);
   document.querySelectorAll('.nav-item').forEach((n,i)=>n.classList.toggle('active',i===idx));
   document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',i===idx));
+  // pause breathing if leaving breathe page
+  if(id!=='breathe-page' && breathRunning) stopBreathing();
 }
 
-/* ─── AUDIO GENERIC TOGGLE ─── */
-function toggleAudio(audioId, btnId){
-  const audio=document.getElementById(audioId);
-  const btn=document.getElementById(btnId);
+/* ─── AUDIO ─── */
+function toggleAudio(audioId,btnId){
+  const audio=document.getElementById(audioId),btn=document.getElementById(btnId);
   if(!audio.src||audio.src===window.location.href) return;
-  if(audio.paused){audio.play().catch(err=>console.warn('Audio play error:',err));btn.textContent='⏸';}
+  if(audio.paused){audio.play().catch(e=>console.warn(e));btn.textContent='⏸';}
   else{audio.pause();btn.textContent='▶';}
 }
 function updateProgress(){
@@ -458,39 +506,23 @@ function seekAudio(v){
   if(a.duration) a.currentTime=(v/100)*a.duration;
 }
 
-/* ─── TEXT ANALYSIS → /analyze-text ─── */
+/* ─── TEXT ANALYSIS ─── */
 async function analyzeText(){
   const text=document.getElementById('moodText').value.trim();
   if(!text){setStatus('textStatus','error','Please enter some text');return;}
   document.getElementById('textStatus').classList.remove('show');
   setLoading('analyzeBtn','analyzeSpinner','analyzeBtnTxt',true);
   try{
-    const res=await fetch(API()+'/analyze-text',{
-      method:'POST',
-      headers:{
-        'Content-Type':'application/json',
-        'Accept':'application/json'
-      },
-      body:JSON.stringify({text})
-    });
-    if(!res.ok){
-      const errText = await res.text().catch(()=>'');
-      throw new Error(`Server ${res.status}${errText?' — '+errText.slice(0,80):''}`);
-    }
+    const res=await fetch(API()+'/analyze-text',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({text})});
+    if(!res.ok) throw new Error(`Server ${res.status}`);
     const d=await res.json();
     populateResult(d,'textResult','moodBadge','ri-mood-icon','ri-mood-val','ri-chakra','ri-raga','audioEl','trackName','trackMeta','playBtn');
     document.getElementById('audioProgress').value=0;
-    saveHistory({...d, inputText:text});
+    saveHistory({...d,inputText:text});
     setStatus('textStatus','success','Analysis complete');
   }catch(e){
-    const msg = e.message.includes('fetch')||e.message.includes('Failed')||e.message.includes('NetworkError')
-      ? 'Cannot reach backend — check the URL in sidebar'
-      : e.message;
-    setStatus('textStatus','error',msg);
-    console.error('analyzeText error:',e);
-  }finally{
-    setLoading('analyzeBtn','analyzeSpinner','analyzeBtnTxt',false);
-  }
+    setStatus('textStatus','error',e.message.includes('fetch')||e.message.includes('Failed')?'Cannot reach backend — check the URL':e.message);
+  }finally{setLoading('analyzeBtn','analyzeSpinner','analyzeBtnTxt',false);}
 }
 
 function populateResult(d,cardId,badgeId,iconId,moodId,chakraId,ragaId,audioId,nameId,metaId,btnId){
@@ -503,36 +535,27 @@ function populateResult(d,cardId,badgeId,iconId,moodId,chakraId,ragaId,audioId,n
   document.getElementById(chakraId).textContent=d.chakra;
   document.getElementById(ragaId).textContent=d.raga;
   document.getElementById(nameId).textContent=`Raga ${d.raga}`;
-  if(metaId && document.getElementById(metaId)){
-    document.getElementById(metaId).textContent=`${d.chakra} · healing soundscape`;
-  }
-  // Resolve audio URL — handle both absolute and relative paths from backend
-  let audioSrc = d.audio || '';
-  if(audioSrc && !audioSrc.startsWith('http')){
-    audioSrc = API() + (audioSrc.startsWith('/') ? '' : '/') + audioSrc;
-  }
-  document.getElementById(audioId).src = audioSrc;
+  if(metaId&&document.getElementById(metaId)) document.getElementById(metaId).textContent=`${d.chakra} · healing soundscape`;
+  let src=d.audio||'';
+  if(src&&!src.startsWith('http')) src=API()+(src.startsWith('/')?'':'/')+src;
+  document.getElementById(audioId).src=src;
   document.getElementById(btnId).textContent='▶';
 }
-
 document.getElementById('moodText').addEventListener('keydown',e=>{if(e.ctrlKey&&e.key==='Enter') analyzeText();});
 
-/* ─── VOICE RECORDER → /speech-mood ─── */
+/* ─── VOICE ─── */
 let mediaRecorder,recChunks=[],recInterval,recSecs=0,recBlob=null;
-
 async function toggleRecording(){
   const btn=document.getElementById('micBtn');
   if(!mediaRecorder||mediaRecorder.state==='inactive'){
     try{
       const stream=await navigator.mediaDevices.getUserMedia({audio:true});
-      // Pick a supported MIME type
-      const mimeType = ['audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus','audio/ogg','audio/mp4']
-        .find(t=>MediaRecorder.isTypeSupported(t)) || '';
-      mediaRecorder=new MediaRecorder(stream, mimeType ? {mimeType} : {});
+      const mimeType=['audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus','audio/mp4'].find(t=>MediaRecorder.isTypeSupported(t))||'';
+      mediaRecorder=new MediaRecorder(stream,mimeType?{mimeType}:{});
       recChunks=[];
       mediaRecorder.ondataavailable=e=>{if(e.data.size>0)recChunks.push(e.data);};
       mediaRecorder.onstop=()=>{
-        recBlob=new Blob(recChunks,{type: mediaRecorder.mimeType || 'audio/webm'});
+        recBlob=new Blob(recChunks,{type:mediaRecorder.mimeType||'audio/webm'});
         document.getElementById('recordedAudio').src=URL.createObjectURL(recBlob);
         document.getElementById('audioPreview').style.display='block';
         document.getElementById('sendVoiceBtn').disabled=false;
@@ -542,97 +565,63 @@ async function toggleRecording(){
       btn.classList.add('recording');btn.textContent='⏹';
       document.getElementById('recStatus').textContent='Recording in progress…';
       recSecs=0;
-      recInterval=setInterval(()=>{
-        recSecs++;
-        document.getElementById('recTimer').textContent=`${Math.floor(recSecs/60)}:${String(recSecs%60).padStart(2,'0')}`;
-      },1000);
-    }catch(err){
-      document.getElementById('recStatus').textContent='Microphone access denied: '+err.message;
-    }
+      recInterval=setInterval(()=>{recSecs++;document.getElementById('recTimer').textContent=`${Math.floor(recSecs/60)}:${String(recSecs%60).padStart(2,'0')}`;},1000);
+    }catch(err){document.getElementById('recStatus').textContent='Microphone access denied: '+err.message;}
   }else{
-    mediaRecorder.stop();
-    mediaRecorder.stream.getTracks().forEach(t=>t.stop());
-    btn.classList.remove('recording');btn.textContent='🎙️';
-    clearInterval(recInterval);
+    mediaRecorder.stop();mediaRecorder.stream.getTracks().forEach(t=>t.stop());
+    btn.classList.remove('recording');btn.textContent='🎙️';clearInterval(recInterval);
   }
 }
-
 async function sendVoice(){
   if(!recBlob){setStatus('voiceStatus','error','No recording');return;}
   document.getElementById('voiceStatus').classList.remove('show');
   setLoading('sendVoiceBtn','voiceSpinner','sendVoiceTxt',true);
   try{
     const form=new FormData();
-    // Use .webm extension; backend should handle it
-    const ext = recBlob.type.includes('ogg') ? 'ogg' : recBlob.type.includes('mp4') ? 'mp4' : 'webm';
+    const ext=recBlob.type.includes('ogg')?'ogg':recBlob.type.includes('mp4')?'mp4':'webm';
     form.append('file',recBlob,`recording.${ext}`);
     const res=await fetch(API()+'/speech-mood',{method:'POST',body:form});
-    if(!res.ok){
-      const errText = await res.text().catch(()=>'');
-      throw new Error(`Server ${res.status}${errText?' — '+errText.slice(0,80):''}`);
-    }
+    if(!res.ok) throw new Error(`Server ${res.status}`);
     const d=await res.json();
     document.getElementById('v-transcript').textContent=`"${d.text||'No speech detected'}"`;
     populateResult(d,'voiceResult','v-moodBadge','v-ri-icon','v-ri-mood','v-ri-chakra','v-ri-raga','v-audioEl','v-trackName',null,'v-playBtn');
-    saveHistory({...d, inputText:d.text||'[voice]'});
+    saveHistory({...d,inputText:d.text||'[voice]'});
     setStatus('voiceStatus','success','Voice analyzed!');
   }catch(e){
-    const msg = e.message.includes('fetch')||e.message.includes('Failed')
-      ? 'Cannot reach backend — check the URL in sidebar'
-      : e.message;
-    setStatus('voiceStatus','error',msg);
-    console.error('sendVoice error:',e);
-  }finally{
-    setLoading('sendVoiceBtn','voiceSpinner','sendVoiceTxt',false);
-  }
+    setStatus('voiceStatus','error',e.message.includes('fetch')||e.message.includes('Failed')?'Cannot reach backend':e.message);
+  }finally{setLoading('sendVoiceBtn','voiceSpinner','sendVoiceTxt',false);}
 }
 
-/* ─── STORY → /story ─── */
+/* ─── STORY ─── */
 let storyMood='stressed';
 function selectMood(mood,btn){
   storyMood=mood;
   document.querySelectorAll('#moodBtns .btn').forEach(b=>{b.style.borderColor='transparent';b.style.background='rgba(255,255,255,.75)';});
   btn.style.borderColor='rgba(180,150,200,.55)';btn.style.background='rgba(255,255,255,.95)';
 }
-
 async function fetchStory(){
   document.getElementById('storyStatus').classList.remove('show');
   setLoading('storyBtn','storySpinner','storyBtnTxt',true);
   try{
-    const res=await fetch(API()+'/story',{
-      method:'POST',
-      headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({mood:storyMood})
-    });
-    if(!res.ok){
-      const errText = await res.text().catch(()=>'');
-      throw new Error(`Server ${res.status}${errText?' — '+errText.slice(0,80):''}`);
-    }
+    const res=await fetch(API()+'/story',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({mood:storyMood})});
+    if(!res.ok) throw new Error(`Server ${res.status}`);
     const d=await res.json();
     document.getElementById('storyContent').textContent=d.story;
     const card=document.getElementById('storyResult');
     card.classList.add('show');
     card.style.background=`linear-gradient(135deg,${COLORS[storyMood]||'rgba(221,212,240,.55)'},rgba(200,223,245,.45))`;
-    let audioSrc = d.audio || '';
-    if(audioSrc && !audioSrc.startsWith('http')){
-      audioSrc = API() + (audioSrc.startsWith('/') ? '' : '/') + audioSrc;
-    }
-    document.getElementById('s-audioEl').src=audioSrc;
+    let src=d.audio||'';
+    if(src&&!src.startsWith('http')) src=API()+(src.startsWith('/')?'':'/')+src;
+    document.getElementById('s-audioEl').src=src;
     document.getElementById('s-playBtn').textContent='▶';
     setStatus('storyStatus','success','Story ready!');
   }catch(e){
-    const msg = e.message.includes('fetch')||e.message.includes('Failed')
-      ? 'Cannot reach backend — check the URL in sidebar'
-      : e.message;
-    setStatus('storyStatus','error',msg);
-    console.error('fetchStory error:',e);
-  }finally{
-    setLoading('storyBtn','storySpinner','storyBtnTxt',false);
-  }
+    setStatus('storyStatus','error',e.message.includes('fetch')||e.message.includes('Failed')?'Cannot reach backend':e.message);
+  }finally{setLoading('storyBtn','storySpinner','storyBtnTxt',false);}
 }
 
-/* ─── CHAKRA MAP ─── */
-const CHAKRA_INFO = {
+/* ─── CHAKRA ─── */
+const CHAKRA_INFO={
   stressed:{name:'Raga Yaman',chakra:'Crown — Sahasrara',desc:'Yaman is an evening raga of immense beauty and calm. Its slow, deliberate phrases quiet the overworked Crown chakra, dissolving anxiety and mental chatter.',file:'yaman'},
   sad:{name:'Raga Darbari',chakra:'Heart — Anahata',desc:'Darbari Kanada moves through grief with profound dignity. It speaks directly to the Heart chakra, transforming loneliness and sorrow into gentle acceptance.',file:'darbari'},
   happy:{name:'Raga Bilawal',chakra:'Solar Plexus — Manipura',desc:'Bilawal is a sunrise raga of brightness and warmth. It energises the Solar Plexus chakra, amplifying joy, confidence, and inner strength.',file:'bilawal'},
@@ -652,21 +641,20 @@ function selectChakra(mood){
   document.getElementById('c-playBtn').textContent='▶';
 }
 
-/* ─── HISTORY (localStorage) ─── */
+/* ─── HISTORY ─── */
 function saveHistory(d){
-  try {
+  try{
     const h=JSON.parse(localStorage.getItem('ss_history')||'[]');
     h.unshift({text:(d.inputText||'').substring(0,80),mood:d.mood,chakra:d.chakra,raga:d.raga,time:new Date().toLocaleString()});
     if(h.length>30) h.pop();
     localStorage.setItem('ss_history',JSON.stringify(h));
-  } catch(e) { console.warn('History save failed',e); }
+  }catch(e){console.warn(e);}
   renderHistory();
 }
 function renderHistory(){
-  let h = [];
-  try { h=JSON.parse(localStorage.getItem('ss_history')||'[]'); } catch(e){}
+  let h=[];try{h=JSON.parse(localStorage.getItem('ss_history')||'[]');}catch(e){}
   const list=document.getElementById('historyList');
-  if(!h.length){list.innerHTML='<div style="text-align:center;padding:28px;color:var(--muted);font-style:italic;font-size:0.88rem">No sessions yet. Analyze a mood to see it here.</div>';return;}
+  if(!h.length){list.innerHTML='<div style="text-align:center;padding:28px;color:var(--muted);font-style:italic;font-size:0.88rem">No sessions yet.</div>';return;}
   list.innerHTML=h.map(item=>`
     <div class="history-item">
       <div style="font-size:1.4rem;flex-shrink:0">${EMOJI[item.mood]||'🌸'}</div>
@@ -678,15 +666,355 @@ function renderHistory(){
         <div style="font-size:0.75rem;color:var(--muted);font-style:italic">${item.raga}</div>
         <div style="font-size:0.65rem;color:var(--muted);margin-top:2px">${(item.chakra||'').split(' ')[0]}</div>
       </div>
-    </div>
-  `).join('');
+    </div>`).join('');
 }
-function clearHistory(){
-  try { localStorage.removeItem('ss_history'); } catch(e){}
-  renderHistory();
+function clearHistory(){try{localStorage.removeItem('ss_history');}catch(e){}renderHistory();}
+
+/* ═══════════════════════════════════════════════════════
+   MANDALA BREATHING ENGINE — Indian Pranayama Techniques
+═══════════════════════════════════════════════════════ */
+
+// Bulletproof arc: never passes a negative or non-finite radius
+function safeArc(cx, cy, r, a0, a1, ccw) {
+  const sr = isFinite(r) ? Math.max(0.001, r) : 0.001;
+  if (ccw !== undefined) ctx.arc(cx, cy, sr, a0, a1, ccw);
+  else ctx.arc(cx, cy, sr, a0, a1);
+}
+
+const TECHNIQUES = {
+  nadi: {
+    name: 'Nadi Shodhana',
+    sanskrit: 'नाड़ी शोधन',
+    subtitle: 'Alternate Nostril Breathing',
+    desc: 'The supreme pranayama for balancing Ida and Pingala nadis. Alternating breath purifies all 72,000 energy channels, stilling the mind for meditation.',
+    benefits: 'Purifies nadis · Balances hemispheres · Calms anxiety · Prepares for dhyana',
+    phases: [
+      {name:'Puraka (Inhale)',    dur:4, color:'#9c88d4', action:'inhale'},
+      {name:'Antara Kumbhaka',   dur:4, color:'#6b9bd2', action:'hold'},
+      {name:'Rechaka (Exhale)',   dur:4, color:'#88c7a8', action:'exhale'},
+      {name:'Bahya Kumbhaka',    dur:4, color:'#d4a88a', action:'hold2'},
+    ],
+    palette: ['#ede7f6','#d1c4e9','#b39ddb','#7e57c2']
+  },
+  bhramari: {
+    name: 'Bhramari Pranayama',
+    sanskrit: 'भ्रामरी प्राणायाम',
+    subtitle: 'Humming Bee Breath',
+    desc: 'Named after the black Indian bee. Humming vibration floods the brain with nitric oxide and activates pratyahara — the withdrawal of the senses inward.',
+    benefits: 'Reduces anger · Calms nervous system · Improves concentration · Heals tinnitus',
+    phases: [
+      {name:'Puraka (Inhale)',    dur:4, color:'#ce93d8', action:'inhale'},
+      {name:'Humming Rechaka',   dur:8, color:'#ffb74d', action:'exhale'},
+    ],
+    palette: ['#f3e5f5','#e1bee7','#ce93d8','#ab47bc']
+  },
+  ujjayi: {
+    name: 'Ujjayi Pranayama',
+    sanskrit: 'उज्जायी प्राणायाम',
+    subtitle: 'Victorious Ocean Breath',
+    desc: 'The ocean-sounding breath of yogic warriors. Gentle throat constriction creates resonance, building internal heat and extending the breath naturally.',
+    benefits: 'Builds Agni · Deepens focus · Calms the mind · Regulates nervous system',
+    phases: [
+      {name:'Puraka (Inhale)',   dur:5, color:'#80cbc4', action:'inhale'},
+      {name:'Antara Kumbhaka',  dur:2, color:'#4fc3f7', action:'hold'},
+      {name:'Rechaka (Exhale)', dur:5, color:'#a5d6a7', action:'exhale'},
+    ],
+    palette: ['#e0f2f1','#b2dfdb','#80cbc4','#26a69a']
+  },
+  kapalabhati: {
+    name: 'Kapalabhati',
+    sanskrit: 'कपालभाति प्राणायाम',
+    subtitle: 'Skull-Shining Breath',
+    desc: 'A kriya and pranayama combined. Sharp forceful exhalations fire the Manipura chakra, cleanse the lungs, and activate vital energy for clarity and strength.',
+    benefits: 'Energises body · Clears sinuses · Strengthens diaphragm · Kindles Agni',
+    phases: [
+      {name:'Passive Puraka',  dur:2, color:'#ef9a9a', action:'inhale'},
+      {name:'Sharp Rechaka',   dur:1, color:'#ff7043', action:'exhale'},
+    ],
+    palette: ['#fff3e0','#ffe0b2','#ffb74d','#ff8f00']
+  },
+  samavritti: {
+    name: 'Sama Vritti',
+    sanskrit: 'सम वृत्ति प्राणायाम',
+    subtitle: 'Equal Wave Breathing',
+    desc: 'The foundational pranayama of perfect equal ratios — puraka, antara kumbhaka, rechaka, bahya kumbhaka all equal, forming a complete circle of prana flow.',
+    benefits: 'Grounds the mind · Equalises prana · Reduces Vata · Balances all doshas',
+    phases: [
+      {name:'Puraka (Inhale)',   dur:5, color:'#81d4fa', action:'inhale'},
+      {name:'Antara Kumbhaka',  dur:5, color:'#b39ddb', action:'hold'},
+      {name:'Rechaka (Exhale)', dur:5, color:'#80cbc4', action:'exhale'},
+      {name:'Bahya Kumbhaka',   dur:5, color:'#f48fb1', action:'hold2'},
+    ],
+    palette: ['#e1f5fe','#b3e5fc','#81d4fa','#0288d1']
+  }
+};
+
+let currentTech = 'nadi';
+let breathRunning = false;
+let breathRaf = null;
+let breathPhaseIdx = 0;
+let breathPhaseElapsed = 0;
+let breathCycleCount = 0;
+let sessionStartTime = null;
+let sessionTimerInterval = null;
+let mandalaRot = 0;
+let lastFrameTs = null;
+
+const canvas = document.getElementById('mandalaCanvas');
+const ctx = canvas.getContext('2d');
+const W = canvas.width, H = canvas.height, CX = W/2, CY = H/2;
+
+let breathScale = 0.70;
+let breathProgress = 0;
+
+// Update pill labels to Indian names
+const PILL_LABELS = {
+  nadi:'🌬️ Nadi Shodhana', bhramari:'🐝 Bhramari',
+  ujjayi:'🌊 Ujjayi', kapalabhati:'✨ Kapalabhati', samavritti:'⭕ Sama Vritti'
+};
+document.querySelectorAll('.breath-pill').forEach(p => {
+  if (PILL_LABELS[p.dataset.tech]) p.textContent = PILL_LABELS[p.dataset.tech];
+});
+
+function selectTechnique(tech, btn) {
+  currentTech = tech;
+  document.querySelectorAll('.breath-pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  if (breathRunning) stopBreathing();
+  breathPhaseIdx = 0; breathPhaseElapsed = 0; breathCycleCount = 0;
+  breathScale = 0.70; breathProgress = 0; lastFrameTs = null;
+  document.getElementById('cycleCount').textContent = '0 cycles';
+  document.getElementById('statCycles').textContent = '0';
+  document.getElementById('statTime').textContent = '0:00';
+  document.getElementById('breathCount').textContent = '—';
+  document.getElementById('breathPhase').textContent = 'Ready';
+  document.getElementById('breathCue').textContent = 'Press Begin to start';
+  document.getElementById('breathStartBtn').textContent = 'Begin Session';
+  document.getElementById('breathStartBtn').classList.remove('running');
+  updateTechInfo();
+  drawMandalaIdle();
+}
+
+function updateTechInfo() {
+  const t = TECHNIQUES[currentTech];
+  document.getElementById('techName').textContent = t.name;
+  document.getElementById('techDesc').textContent = t.desc;
+  document.getElementById('techBenefits').textContent = t.benefits;
+  document.getElementById('techPhases').innerHTML = t.phases.map(p => `
+    <div class="breath-phase-row">
+      <div class="phase-color-dot" style="background:${p.color}"></div>
+      <span class="phase-name">${p.name}</span>
+      <span class="phase-dur">${p.dur}s</span>
+    </div>`).join('');
+}
+
+function toggleBreathing() {
+  if (breathRunning) stopBreathing(); else startBreathing();
+}
+
+function startBreathing() {
+  breathRunning = true;
+  sessionStartTime = Date.now();
+  lastFrameTs = null;
+  document.getElementById('breathStartBtn').textContent = 'Pause';
+  document.getElementById('breathStartBtn').classList.add('running');
+  sessionTimerInterval = setInterval(updateSessionTimer, 1000);
+  function loop(ts) {
+    if (!breathRunning) return;
+    const dt = lastFrameTs === null ? 0 : Math.min((ts - lastFrameTs) / 1000, 0.1);
+    lastFrameTs = ts;
+    tickBreath(dt);
+    breathRaf = requestAnimationFrame(loop);
+  }
+  breathRaf = requestAnimationFrame(loop);
+}
+
+function stopBreathing() {
+  breathRunning = false;
+  if (breathRaf) cancelAnimationFrame(breathRaf);
+  clearInterval(sessionTimerInterval);
+  document.getElementById('breathStartBtn').textContent = 'Resume';
+  document.getElementById('breathStartBtn').classList.remove('running');
+}
+
+function updateSessionTimer() {
+  if (!sessionStartTime) return;
+  const e = Math.floor((Date.now() - sessionStartTime) / 1000);
+  document.getElementById('statTime').textContent = `${Math.floor(e/60)}:${String(e%60).padStart(2,'0')}`;
+}
+
+function tickBreath(dt) {
+  const tech = TECHNIQUES[currentTech];
+  const phase = tech.phases[breathPhaseIdx];
+  breathPhaseElapsed += dt;
+  breathProgress = Math.min(breathPhaseElapsed / phase.dur, 1);
+
+  // Smoothly animate scale toward target — NEVER goes below 0.40
+  const target = (phase.action === 'inhale') ? 0.90
+               : (phase.action === 'exhale') ? 0.55
+               : breathScale + Math.sin(breathPhaseElapsed * 1.8) * 0.001;
+  if (phase.action === 'inhale' || phase.action === 'exhale') {
+    breathScale += (target - breathScale) * Math.min(dt * 1.6, 1);
+  } else {
+    breathScale = target;
+  }
+  // Hard clamp — prevents ALL negative-radius crashes
+  breathScale = Math.max(0.40, Math.min(0.95, breathScale));
+
+  mandalaRot += dt * 0.35;
+
+  const remaining = Math.ceil(phase.dur - breathPhaseElapsed);
+  document.getElementById('breathCount').textContent = Math.max(remaining, 1);
+  document.getElementById('breathPhase').textContent = phase.name;
+  const cues = {
+    inhale: 'श्वास लें… (breathe in)',
+    hold:   'कुम्भक… (hold)',
+    hold2:  'बाह्य कुम्भक… (hold out)',
+    exhale: 'श्वास छोड़ें… (release)'
+  };
+  document.getElementById('breathCue').textContent = cues[phase.action] || '';
+
+  drawMandala(phase, breathProgress);
+
+  if (breathPhaseElapsed >= phase.dur) {
+    breathPhaseElapsed = 0;
+    breathPhaseIdx = (breathPhaseIdx + 1) % tech.phases.length;
+    if (breathPhaseIdx === 0) {
+      breathCycleCount++;
+      document.getElementById('cycleCount').textContent = breathCycleCount + (breathCycleCount === 1 ? ' cycle' : ' cycles');
+      document.getElementById('statCycles').textContent = breathCycleCount;
+    }
+  }
+}
+
+/* ─── MANDALA DRAWING — every radius goes through safeArc ─── */
+
+function hexA(hex, a) {
+  return hex + Math.round(Math.max(0,Math.min(1,a))*255).toString(16).padStart(2,'0');
+}
+
+function drawMandalaIdle() {
+  ctx.clearRect(0, 0, W, H);
+  const t = TECHNIQUES[currentTech];
+  _drawBg(hexA(t.palette[1],0.75), hexA(t.palette[0],0.2));
+  _drawLayers(0, 0.70, t.palette, 0.55, t.palette[2]);
+  _drawCore(0.70, t.palette, 0.55, t.palette[2]);
+}
+
+function drawMandala(phase, progress) {
+  ctx.clearRect(0, 0, W, H);
+  const t = TECHNIQUES[currentTech];
+  _drawBg(hexA(phase.color,0.55), hexA(t.palette[0],0.15));
+  _drawLayers(mandalaRot, breathScale, t.palette, 1.0, phase.color);
+  _drawRing(progress, phase.color);
+  _drawCore(breathScale, t.palette, 1.0, phase.color);
+  _drawParticles(phase);
+}
+
+function _drawBg(inner, outer) {
+  const bg = ctx.createRadialGradient(CX,CY,0, CX,CY, W*0.5);
+  bg.addColorStop(0, inner); bg.addColorStop(1, outer);
+  ctx.fillStyle = bg;
+  ctx.beginPath(); safeArc(CX,CY,W*0.49,0,Math.PI*2); ctx.fill();
+}
+
+function _drawLayers(rot, sc, pal, alpha, accent) {
+  const s = Math.max(0.40, sc);
+  const R = W * 0.40 * s;
+  [
+    {n:12,rf:0.94,pf:0.17,rm:1.0,  col:pal[2]},
+    {n:8, rf:0.72,pf:0.21,rm:-1.4, col:pal[1]},
+    {n:16,rf:0.54,pf:0.11,rm:2.0,  col:pal[3]||pal[2]},
+    {n:6, rf:0.34,pf:0.26,rm:-0.8, col:accent},
+  ].forEach(ring => {
+    const rr = Math.max(0, R*ring.rf);
+    const ps = Math.max(0.5, R*ring.pf);
+    for (let i=0;i<ring.n;i++) {
+      const a = (i/ring.n)*Math.PI*2 + rot*ring.rm;
+      _drawPetal(CX+Math.cos(a)*rr, CY+Math.sin(a)*rr, a, ps, ring.col, alpha*0.78);
+    }
+  });
+  const dr = Math.max(0, R*0.86);
+  for (let i=0;i<24;i++) {
+    const a=(i/24)*Math.PI*2+rot*1.6;
+    const ds=Math.max(0.5,(i%3===0?3.5:1.8)*s);
+    ctx.beginPath(); safeArc(CX+Math.cos(a)*dr,CY+Math.sin(a)*dr,ds,0,Math.PI*2);
+    ctx.fillStyle=hexA(accent,alpha*0.55); ctx.fill();
+  }
+  [0.90,0.68,0.46].forEach((rf,i)=>{
+    ctx.beginPath(); safeArc(CX,CY,Math.max(1,R*rf),0,Math.PI*2);
+    ctx.strokeStyle=hexA(pal[i%pal.length],alpha*0.28); ctx.lineWidth=1; ctx.stroke();
+  });
+}
+
+function _drawPetal(x, y, angle, size, color, alpha) {
+  if (!isFinite(size)||size<0.5) return;
+  ctx.save(); ctx.translate(x,y); ctx.rotate(angle+Math.PI/2);
+  ctx.beginPath(); ctx.moveTo(0,0);
+  ctx.bezierCurveTo(size*.5,-size*.4, size*.5,-size*.9, 0,-size);
+  ctx.bezierCurveTo(-size*.5,-size*.9, -size*.5,-size*.4, 0,0);
+  ctx.fillStyle=hexA(color,alpha); ctx.fill(); ctx.restore();
+}
+
+function _drawCore(sc, pal, alpha, accent) {
+  const s=Math.max(0.40,sc), R=W*0.40*s;
+  const ir=Math.max(4,R*0.22), ps=Math.max(1,R*0.17);
+  for (let i=0;i<8;i++) {
+    const a=(i/8)*Math.PI*2+mandalaRot*2.2;
+    _drawPetal(CX+Math.cos(a)*ir,CY+Math.sin(a)*ir,a,ps,accent,alpha*0.92);
+  }
+  const dr=Math.max(2,R*0.16);
+  const cg=ctx.createRadialGradient(CX,CY,0,CX,CY,dr);
+  cg.addColorStop(0,`rgba(255,255,255,${alpha*0.96})`);
+  cg.addColorStop(0.5,hexA(accent,alpha*0.7));
+  cg.addColorStop(1,hexA(pal[0],alpha*0.15));
+  ctx.beginPath(); safeArc(CX,CY,dr,0,Math.PI*2); ctx.fillStyle=cg; ctx.fill();
+  const spk=Math.max(2,R*0.13);
+  for (let i=0;i<12;i++) {
+    const a=(i/12)*Math.PI*2+mandalaRot*3.1;
+    ctx.beginPath(); ctx.moveTo(CX,CY);
+    ctx.lineTo(CX+Math.cos(a)*spk,CY+Math.sin(a)*spk);
+    ctx.strokeStyle=`rgba(255,255,255,${alpha*0.55})`; ctx.lineWidth=1; ctx.stroke();
+  }
+}
+
+function _drawRing(progress, color) {
+  const R=Math.max(1,W*0.46);
+  ctx.beginPath(); safeArc(CX,CY,R,0,Math.PI*2);
+  ctx.strokeStyle='rgba(255,255,255,0.14)'; ctx.lineWidth=5; ctx.stroke();
+  if (progress>0.001) {
+    ctx.beginPath(); safeArc(CX,CY,R,-Math.PI/2,-Math.PI/2+progress*Math.PI*2);
+    ctx.strokeStyle=color; ctx.lineWidth=5; ctx.lineCap='round'; ctx.stroke();
+    const tip=-Math.PI/2+progress*Math.PI*2;
+    ctx.beginPath(); safeArc(CX+Math.cos(tip)*R,CY+Math.sin(tip)*R,5,0,Math.PI*2);
+    ctx.fillStyle=color; ctx.fill();
+  }
+}
+
+let particles=[];
+function _drawParticles(phase) {
+  const isIn=phase.action==='inhale';
+  if (Math.random()<0.3) {
+    const a=Math.random()*Math.PI*2, sr=isIn?W*0.44:W*0.10;
+    particles.push({
+      x:CX+Math.cos(a)*sr, y:CY+Math.sin(a)*sr,
+      tx:isIn?CX:CX+Math.cos(a)*W*0.43, ty:isIn?CY:CY+Math.sin(a)*W*0.43,
+      life:1, decay:0.016+Math.random()*0.014, size:1.5+Math.random()*2.5, color:phase.color
+    });
+  }
+  particles=particles.filter(p=>p.life>0.05);
+  particles.forEach(p=>{
+    p.life-=p.decay;
+    const t=1-p.life, x=p.x+(p.tx-p.x)*t, y=p.y+(p.ty-p.y)*t;
+    const r=Math.max(0.3,p.size*p.life);
+    ctx.beginPath(); safeArc(x,y,r,0,Math.PI*2);
+    ctx.fillStyle=hexA(p.color,p.life*0.8); ctx.fill();
+  });
 }
 
 /* ─── INIT ─── */
+updateTechInfo();
+drawMandalaIdle();
 renderHistory();
 selectMood('stressed', document.getElementById('s-stressed'));
 </script>
